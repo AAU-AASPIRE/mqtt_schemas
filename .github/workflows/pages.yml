@@ -1,0 +1,38 @@
+# The schemas on GitHub Pages (https://aau-aaspire.github.io/mqtt_schemas/<file>), the URLs they refer to each other
+# by and that the AASs name. Needs Pages enabled with "GitHub Actions" as its source (Settings, Pages).
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The schemas and an index of them
+        run: |
+          mkdir _site
+          cp *.json _site/
+          for f in *.json; do python3 -m json.tool "$f" > /dev/null; done
+          { echo '<!doctype html><meta charset="utf-8"><title>MQTT message schemas</title><h1>MQTT message schemas</h1><ul>'
+            for f in *.json; do echo "<li><a href=\"$f\">$f</a></li>"; done
+            echo '</ul>'; } > _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deployment
+        uses: actions/deploy-pages@v4

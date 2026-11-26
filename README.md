@@ -1,20 +1,16 @@
 # MQTT Message Schemas
 
-JSON Schema definitions for the MQTT messages exchanged in the AP2030-UNS
-production line (commands, states, positions, planning, quality results, …).
+JSON Schema definitions for the MQTT messages of an AASPIRE line's stations (commands, states, positions, planning,
+quality results, …).
 
-These schemas are used by:
+They are published, by `.github/workflows/pages.yml` on every push to main, under
 
-- **aas-registration-service** — to embed the payload structure of AID
-  (Asset Interfacing Description) action inputs/outputs and property
-  datapoints directly into the published Asset Administration Shell
-  (the schema URL rides as a supplemental semantic id on the DataSchema).
-- Downstream standalone services (operation delegation, controller, planner,
-  DataBridge) — to build and validate MQTT payloads from the AAS.
+    https://aau-aaspire.github.io/mqtt_schemas/<file>
 
-The schemas are published under
+and the schemas refer to each other by those URLs. That URL is what an AAS names: aas-model (`SCHEMA_BASE`) puts it as
+the supplemental semantic id of an AID DataSchema and builds the DataSchema from the schema. aas-model has this
+repository as its `MQTTSchemas` submodule and reads a published URL from that copy (`MQTT_SCHEMAS_DIR` names another),
+so building an AAS needs no network.
 
-    https://aausmartproductionlab.github.io/AP2030-UNS/MQTTSchemas/<file>
-
-(see the `schema_parser.SchemaParser` local resolution in the registration
-service, which maps that URL namespace back to this repository).
+Moved from AP2030-UNS's GitHub Pages (`aausmartproductionlab.github.io/AP2030-UNS/MQTTSchemas`) on 26 Nov 2026. Part
+of [AASPIRE](https://github.com/AAU-AASPIRE/aaspire).
